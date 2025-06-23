@@ -129,37 +129,39 @@
 
     <div class="gallery" id="gallery"></div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", async () => {
-            const repo = "indexmod/birds";
-            try {
-                const response = await fetch(`https://api.github.com/repos/${repo}/contents/`);
-                const files = await response.json();
-                const gallery = document.getElementById("gallery");
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        const repo = "indexmod/birds";
+        try {
+            const response = await fetch(`https://api.github.com/repos/${repo}/contents/`);
+            const files = await response.json();
+            const gallery = document.getElementById("gallery");
 
-                const images = files.filter(f => /\.(jpe?g|png|gif|webp)$/i.test(f.name));
-                images.sort(() => Math.random() - 0.5);
+            // Фильтрация изображений png, jpg, jpeg, webp
+            const images = files.filter(f => /\.(png|jpe?g|webp)$/i.test(f.name));
+            images.sort(() => Math.random() - 0.5);
 
-                images.forEach((f, index) => {
-                    const item = document.createElement("div");
-                    item.className = "gallery-item";
+            images.forEach((f, index) => {
+                const item = document.createElement("div");
+                item.className = "gallery-item";
 
-                    const img = document.createElement("img");
-                    img.src = f.download_url;
-                    img.loading = "lazy";
+                const img = document.createElement("img");
+                img.src = f.download_url;
+                img.loading = "lazy";
 
-                    const number = document.createElement("div");
-                    number.className = "gallery-number";
-                    number.textContent = images.length - index;
+                const number = document.createElement("div");
+                number.className = "gallery-number";
+                number.textContent = images.length - index;
 
-                    item.appendChild(img);
-                    item.appendChild(number);
-                    gallery.appendChild(item);
-                });
-            } catch (error) {
-                console.error("Ошибка загрузки изображений:", error);
-            }
-        });
-    </script>
+                item.appendChild(img);
+                item.appendChild(number);
+                gallery.appendChild(item);
+            });
+        } catch (error) {
+            console.error("Ошибка загрузки изображений:", error);
+        }
+    });
+</script>
+
 </body>
 </html>
