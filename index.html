@@ -139,7 +139,9 @@
 
             // Фильтрация изображений png, jpg, jpeg, webp
             const images = files.filter(f => /\.(png|jpe?g|webp)$/i.test(f.name));
-            images.sort(() => Math.random() - 0.5);
+
+            // Сортировка по дате создания (старые - первыми)
+            images.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
 
             images.forEach((f, index) => {
                 const item = document.createElement("div");
@@ -151,7 +153,7 @@
 
                 const number = document.createElement("div");
                 number.className = "gallery-number";
-                number.textContent = images.length - index;
+                number.textContent = index + 1;
 
                 item.appendChild(img);
                 item.appendChild(number);
@@ -162,6 +164,7 @@
         }
     });
 </script>
+
 
 </body>
 </html>
